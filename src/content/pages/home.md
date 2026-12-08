@@ -18,6 +18,14 @@ The McGill University Health Centre Research Institute is an internationally rec
 
 # Latest News
 
+## ● September 2026 – Researchers in the Lebrun laboratory at the Research Institute of the McGill University Health Centre (RI-MUHC) have identified four genes that act as natural suppressors of metastasis in triple-negative breast cancer (TNBC).
+
+DOI: 10.1038/s41467-026-76293-x
+
+https://www.nature.com/articles/s41467-026-76293-x
+
+In vivo CRISPR screening identifies metastasis suppressors in triple-negative breast cancer | Nature Communications
+
 ## ● January 2026 – The Lebrun Lab Identifies a New Weakness in Pancreatic Cancer, Opening the Door to Novel Combination Therapies
 
 More to follow.....
