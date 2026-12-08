@@ -3,12 +3,26 @@
  * The CMS commits to the branch named in public/admin/config.yml, which is
  * master. On a Netlify branch deploy or deploy preview that would mean the
  * editor shows and changes master's content rather than the content of the
- * build in front of them, so the branch Netlify is building (its BRANCH
- * variable) is handed to Decap instead. A production build is built from
- * master, so there it changes nothing; with no BRANCH set, as when building
- * locally, config.yml is used unchanged.
+ * build in front of them, so the branch Netlify is building is handed to
+ * Decap instead.
+ *
+ * That name comes from HEAD, which Netlify documents as "the name of the head
+ * branch". BRANCH is only "the reference to check out", and on a deploy
+ * preview that can be the pull request's ref (pull/44/head) rather than a
+ * branch, which Git Gateway answers with "Branch not found". BRANCH is used
+ * only when HEAD is missing and it is not such a ref. A production build is
+ * built from master, so there nothing changes; with neither set, as when
+ * building locally, config.yml is used unchanged.
  */
-const branch = import.meta.env.BRANCH
+const env = import.meta.env
+const isPullRef = (ref?: string) => !!ref && /^(refs\/)?pull\//.test(ref)
+const branch = env.HEAD || (isPullRef(env.BRANCH) ? undefined : env.BRANCH) || undefined
+
+// Shown in the Netlify deploy log, so the branch the CMS will use can be
+// checked without opening the page.
+if (env.HEAD || env.BRANCH) {
+  console.log(`[admin] HEAD=${env.HEAD} BRANCH=${env.BRANCH} -> CMS branch ${branch ?? 'from config.yml'}`)
+}
 ---
 
 <!doctype html>
