@@ -1,0 +1,273 @@
+/*
+ * Styles for the CMS preview pane only. The pane loads the site's own
+ * global.css first (see src/pages/admin/index.astro); this file adds the few
+ * page-level rules that live in scoped <style> blocks on the real pages, so the
+ * preview reads like the page Dr. Lebrun is editing. Keep it in step with
+ * news/[...slug].astro, research/[...slug].astro, TeamList.astro,
+ * contact.astro and principal-investigator.astro.
+ */
+
+.post-head {
+  padding-block: clamp(2.5rem, 1.5rem + 4vw, 6rem) clamp(1.5rem, 1rem + 2vw, 3rem);
+}
+
+.post-head > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.post-head h1 {
+  font-size: var(--size-title);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.back {
+  color: var(--slate);
+  text-decoration: none;
+}
+
+.post-sub,
+.post-sub p {
+  margin: 0;
+  font-family: var(--display-family);
+  font-size: clamp(1.25rem, 1.1rem + 0.64vw, 1.5rem);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--slate);
+}
+
+.post-sub.is-lead p {
+  font-family: var(--body-family);
+  font-size: var(--size-body);
+  line-height: 1.7;
+  letter-spacing: normal;
+  color: var(--ink);
+}
+
+.post-sub p + p {
+  margin-top: 1.25rem;
+}
+
+.tags {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sep {
+  color: #b5b0a8;
+}
+
+/* Attachments on a research topic */
+.attachments {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.attachment {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding: 14px 20px;
+  font-size: 1rem;
+}
+
+.attachment .meta {
+  flex-shrink: 0;
+  font-size: 0.6875rem;
+}
+
+/* Home */
+.masthead-panel {
+  padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.masthead-panel h1 {
+  font-size: var(--size-display);
+}
+
+.mission {
+  margin: 0;
+  font-family: var(--display-family);
+  font-size: var(--size-lead);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--slate);
+  max-width: 40rem;
+}
+
+/* Principal investigator */
+.headshot {
+  margin: 0 auto 2.5rem;
+}
+
+.headshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Team */
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 2rem + 3vw, 5.5rem);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.group h2 {
+  font-size: var(--size-card);
+}
+
+.roster,
+.names {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.roster {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 24px;
+}
+
+.member {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.member .portrait {
+  border-radius: 0;
+}
+
+.member-body {
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px 20px;
+}
+
+.member h3,
+.person h3 {
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.member h3 {
+  margin-top: 14px;
+}
+
+.member-email {
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+  margin-top: 8px;
+}
+
+.bio-text {
+  margin-top: 12px;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--slate);
+}
+
+.bio-text ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.names {
+  border-top: 1px solid var(--rule);
+}
+
+.person {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 2rem;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.person .bio-text {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}
+
+/* Contact */
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 48px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 24px;
+  border-top: 1px solid var(--ink);
+}
+
+.field p {
+  margin: 0;
+}
+
+.field-name {
+  font-family: var(--display-family);
+  font-size: var(--size-card);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.field-note {
+  color: var(--slate);
+  font-size: 1rem;
+}
+
+.field address {
+  font-style: normal;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.directions {
+  margin-top: 1.5rem;
+  max-width: var(--measure);
+}
+
+.directions ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.directions li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.directions li + li {
+  margin-top: 0;
+}
+
+/* Empty state while a field is still blank */
+.placeholder {
+  color: var(--muted);
+}

@@ -1,5 +1,20 @@
 ---
 /*
+ * The preview pane beside the editor renders in an iframe that knows nothing
+ * of the site's styles, so it is handed the site's own stylesheet (bundled by
+ * Astro, hence the ?url import), the site's fonts, and preview.css for the
+ * page-level rules that live in scoped <style> blocks. The templates that lay
+ * entries out like the real pages are in public/admin/previews.js.
+ */
+import siteCss from '../../styles/global.css?url'
+
+const previewStyles = [
+  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Manrope:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap',
+  siteCss,
+  '/admin/preview.css',
+]
+
+/*
  * The CMS commits to the branch named in public/admin/config.yml, which is
  * master. On a Netlify branch deploy or deploy preview that would mean the
  * editor shows and changes master's content rather than the content of the
@@ -41,11 +56,16 @@ if (env.HEAD || env.BRANCH) {
     <script is:inline src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   </head>
   <body>
-    <script is:inline define:vars={{ branch }}>
+    <script is:inline define:vars={{ branch, previewStyles }}>
       window.CMS_MANUAL_INIT = true
       window.CMS_BRANCH = branch
+      window.CMS_PREVIEW_STYLES = previewStyles
     </script>
     <script is:inline src="https://unpkg.com/decap-cms@3.16.2/dist/decap-cms.js"></script>
+    <script is:inline>
+      window.CMS_PREVIEW_STYLES.forEach((href) => window.CMS.registerPreviewStyle(href))
+    </script>
+    <script is:inline src="/admin/previews.js"></script>
     <script is:inline>
       window.CMS.init(window.CMS_BRANCH ? { config: { backend: { branch: window.CMS_BRANCH } } } : {})
     </script>
